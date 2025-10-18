@@ -1,0 +1,100 @@
+.level-list {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.level-list button {
+    background-color: transparent;
+    background-repeat: no-repeat;
+    border: none;
+    cursor: pointer;
+    overflow: hidden;
+    outline: none;
+    margin-right: 20px;
+    margin-left: 20px;
+    font-size: 20pt; /* Decreased font size for buttons */
+}
+
+.level-container {
+    position: relative;
+    background: linear-gradient(to right, #F79AD3, #C86FC9);
+    width: 300px;
+    height: 400px;
+    max-width: 700px; /* Max width remains 700px */
+    box-shadow: 0 1.25rem 1.75rem rgba(0, 0, 0, 0.3);
+    padding: 0;
+    margin: 0;
+    border-radius: 15px; /* Add border-radius for rounded corners */
+}
+
+
+.level-item {
+    transition: all 0.3s ease-out;
+    cursor: pointer;
+    margin: 0 5px; /* Add some margin between items */
+}
+
+.level-item img {
+    height: 100%; /* Fill the height of the container */
+    max-height: 100%; /* Ensure the image doesn't exceed the container's height */
+}
+
+.main-level,
+.prev-level,
+.next-level,
+.hidden-level {
+    width: 80px; /* Set a fixed width for each level item */
+    height: 80px; /* Set a fixed height for each level item */
+}
+
+.prev-level,
+.next-level {
+    width: 50px; /* Decrease width for prev and next levels */
+    height: 50px; /* Decrease height for prev and next levels */
+}
+
+.main-level {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(100%);
+    z-index: 100;
+}
+
+.prev-level {
+    position: absolute;
+    top: 50%;
+    left: 20%;
+    z-index: 80;
+    filter: blur(2px) grayscale(20%);
+    transform: translate(-50%, -50%) scale(80%);
+}
+
+.next-level {
+    position: absolute;
+    top: 50%;
+    left: 80%;
+    z-index: 80;
+    filter: blur(2px) grayscale(20%);
+    transform: translate(-50%, -50%) scale(80%);
+}
+
+.hidden-level {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    opacity: 0;
+    user-select: none;
+    filter: blur(2px) grayscale(20%);
+    transform: translate(-50%, -50%) scale(10%);
+    z-index: -1200;
+}
+
+.prev-level:hover,
+.next-level:hover {
+    filter: blur(0px) grayscale(10%);
+}

@@ -1,0 +1,9 @@
+.game-board {
+    --board-size: 10; /* Установите нужный размер игрового поля */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
